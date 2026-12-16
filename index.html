@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nuestros XV · Martu &amp; Santi</title>
+  <meta name="description" content="Cumplimos 15 y queremos festejarlo con vos. Te esperamos el sábado 20 de febrero de 2027.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:url" content="__URL__/">
+  <meta property="og:title" content="Nuestros XV · Martu &amp; Santi">
+  <meta property="og:description" content="Cumplimos 15 y queremos festejarlo con vos. Te esperamos el sábado 20 de febrero de 2027.">
+  <meta property="og:image" content="__URL__/assets/compartir-martu-santi.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#3d526a">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@1&family=EB+Garamond:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="en-entrada">
+  <!-- Entrada: el toque habilita el sonido en el celular -->
+  <div class="entrada" id="entrada" role="dialog" aria-modal="true" aria-label="Entrar a la invitación">
+    <div class="entrada__caja">
+      <p class="entrada__quince">Nuestros XV</p>
+      <p class="entrada__nombres">Martu &amp; Santi</p>
+      <button type="button" data-entrar="con">Entrar con música</button>
+      <button type="button" data-entrar="sin">Entrar sin música</button>
+    </div>
+  </div>
+  <audio id="musica-fondo" src="assets/memories-david-guetta.mp3" loop preload="auto"></audio>
+  <button class="sonido" id="sonido" type="button" aria-label="Activar música" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12M9 9.5l11-2"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/><path class="tachado" d="M3 3l18 18"/></svg>
+  </button>
+
+  <main class="invitacion">
+
+    <!-- 1. Portada -->
+    <section class="pieza portada" data-hilo="portada">
+      <h1 class="solo-lector">Nuestros XV: Martu y Santi</h1>
+      <img src="assets/portada.webp" width="941" height="1454" fetchpriority="high" alt="Nuestros XV, Martu &amp; Santi. Foto de los dos de chiquitos con anteojos de sol.">
+    </section>
+
+    <!-- 2. Invitados -->
+    <section class="pieza" data-hilo="invitados" aria-label="Invitados">
+      <img id="imagen-invitados" src="assets/invitados.webp" width="941" height="1534" alt="Esta invitación fue creada especialmente para vos. Foto de Martu y Santi bebés.">
+      <p class="nombres" id="nombres-invitados"></p>
+      <p class="lugares" id="cantidad-lugares"></p>
+    </section>
+
+    <!-- 3. Raspadita: tapa la sección completa de la fecha; lo que sigue aparece recién al rasparla -->
+    <section class="pieza fecha" data-hilo="fecha" aria-label="Fecha y hora">
+      <img src="assets/fecha.webp" width="941" height="1564" alt="Sábado 20 de febrero de 2027, 21:00 hs.">
+      <a class="hot" href="martu-y-santi-xv.ics" aria-label="Agendar fecha" style="--x:48;--y:1322;--w:842;--h:198"></a>
+      <canvas id="tapa" aria-hidden="true"></canvas>
+      <div id="raspar" tabindex="0" role="button" aria-label="Raspá acá para descubrir la fecha"></div>
+    </section>
+
+    <div class="despues">
+      <!-- 4. Cuenta regresiva -->
+      <section class="pieza cuenta" data-hilo="cuenta" aria-label="Cuenta regresiva">
+        <img src="assets/cuenta.webp" width="941" height="1564" alt="Cuenta regresiva. Cada vez falta menos. Foto de Martu y Santi de chiquitos.">
+        <span class="num" id="dias"     style="--x:139;--y:703;--r:-9deg"></span>
+        <span class="num" id="horas"    style="--x:368;--y:773;--r:8deg"></span>
+        <span class="num" id="minutos"  style="--x:577;--y:697;--r:-8deg"></span>
+        <span class="num" id="segundos" style="--x:813;--y:761;--r:9deg"></span>
+      </section>
+
+      <!-- 5. Cómo llegar -->
+      <section class="pieza" data-hilo="llegar" aria-label="Cómo llegar">
+        <img src="assets/llegar.webp" width="941" height="1534" alt="Cómo llegar: Salón Luli, Santa Teresa y Colón.">
+        <button class="hot" type="button" data-abre="modal-ubicacion" aria-label="Ver ubicación" style="--x:82;--y:1083;--w:772;--h:192"></button>
+      </section>
+
+      <!-- 6. Dress code -->
+      <section class="pieza" data-hilo="dresscode" aria-label="Dress code">
+        <img src="assets/dresscode.webp" width="941" height="1564" alt="Dress code: formal. Foto de Martu y Santi con guardapolvos.">
+      </section>
+
+      <!-- 7. Música -->
+      <section class="pieza" data-hilo="musica" aria-label="Música">
+        <img src="assets/musica.webp" width="941" height="1574" alt="Música. Ayudanos a armar la playlist de esta gran noche.">
+        <a class="hot" id="boton-cancion" href="https://open.spotify.com/playlist/1J0iWvyd4FsoUUIB1H9gyB?si=NpprYKWRSweziKvCyAGsNw&amp;utm_source=whatsapp&amp;pi=zuPnVaRVSNGOv&amp;pt=e7146c0bcacf616ea450be5b1255b1d7" target="_blank" rel="noopener" aria-label="Sumar canción" style="--x:124;--y:1412;--w:698;--h:152"></a>
+      </section>
+
+      <!-- 8. Regalos -->
+      <section class="pieza" data-hilo="regalos" aria-label="Regalos">
+        <img src="assets/regalos.webp" width="941" height="1534" alt="Regalos. Si querés hacernos un regalo, acá te dejamos nuestros datos.">
+        <button class="hot" type="button" data-abre="modal-datos" aria-label="Ver datos" style="--x:96;--y:1335;--w:712;--h:192"></button>
+      </section>
+
+      <!-- 9. Valor de la tarjeta -->
+      <section class="pieza" data-hilo="tarjeta" aria-label="Valor de la tarjeta">
+        <img src="assets/tarjeta.webp" width="941" height="1544" alt="Valor de la tarjeta: $20.000. Recordá traer tu bebida. Fecha límite: 05/02/27.">      </section>
+
+      <!-- 10. Confirmación -->
+      <section class="pieza" data-hilo="confirmacion" aria-label="Confirmación de asistencia">
+        <img src="assets/confirmacion.webp" width="941" height="1598" alt="Confirmación de asistencia. Confirmá tu asistencia antes del 05/02/27.">
+        <!-- Con ?invite=TOKEN válido, assets/invitation-personalization.js le agrega el invitado al enlace -->
+        <a class="hot" id="boton-confirmar" href="https://bloomdate-rsvp.netlify.app/r/cumple-xv-martu-y-santi" target="_blank" rel="noopener" aria-label="Confirmar asistencia" style="--x:70;--y:1050;--w:798;--h:192"></a>
+      </section>
+
+      <!-- 11. Cierre -->
+      <section class="pieza" data-hilo="cierre" aria-label="Te esperamos">
+        <img src="assets/cierre.webp" width="941" height="1596" alt="Te esperamos, Martu &amp; Santi. Foto actual de los dos en el parque.">
+      </section>
+
+      <!-- 12. Footer -->
+      <footer class="pieza" data-hilo="footer">
+        <img src="assets/footer.webp" width="1412" height="471" alt="Creado con mucho amor por BloomDate">
+        <a class="hot" href="https://wa.me/541140436324" target="_blank" rel="noopener" aria-label="WhatsApp de BloomDate" style="--x:262;--y:156;--w:120;--h:88"></a>
+        <a class="hot" href="https://www.instagram.com/bloomdate.invitaciones/" target="_blank" rel="noopener" aria-label="Instagram de BloomDate" style="--x:418;--y:156;--w:122;--h:88"></a>
+        <a class="hot" href="https://bloomdate-site.netlify.app/" target="_blank" rel="noopener" aria-label="Web de BloomDate" style="--x:566;--y:156;--w:118;--h:88"></a>
+      </footer>
+    </div>
+  </main>
+
+  <dialog class="modal" id="modal-ubicacion" style="--ancho:906;--alto:1400" aria-label="Cómo llegar">
+    <div class="hoja">
+      <img src="assets/modal-ubicacion.webp" width="906" height="1400" alt="Salón Luli, Santa Teresa y Colón">
+      <button class="hot" type="button" data-cerrar aria-label="Cerrar" style="--x:708;--y:31;--w:120;--h:120"></button>
+      <a class="hot" href="https://www.google.com/maps/search/?api=1&amp;query=Sal%C3%B3n%20Luli%2C%20Santa%20Teresa%20y%20Col%C3%B3n" target="_blank" rel="noopener" aria-label="Abrir en Google Maps" style="--x:106;--y:636;--w:688;--h:162"></a>
+      <a class="hot" href="https://www.waze.com/ul?q=Sal%C3%B3n%20Luli%2C%20Santa%20Teresa%20y%20Col%C3%B3n&amp;navigate=yes" target="_blank" rel="noopener" aria-label="Abrir en Waze" style="--x:100;--y:838;--w:692;--h:156"></a>
+      <button class="hot" type="button" data-copia="Salón Luli, Santa Teresa y Colón" data-aviso="Dirección copiada" aria-label="Copiar dirección" style="--x:102;--y:1032;--w:698;--h:162"></button>
+      <p class="aviso" role="status"></p>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="modal-datos" style="--ancho:906;--alto:1160" aria-label="Datos de transferencia">
+    <div class="hoja">
+      <img src="assets/modal-datos.webp" width="906" height="1160" alt="Alias: MellisFest. Titular: Attorresi Marianela.">
+      <button class="hot" type="button" data-cerrar aria-label="Cerrar" style="--x:734;--y:42;--w:120;--h:120"></button>
+      <button class="hot" type="button" data-copia="MellisFest" data-aviso="Alias copiado" aria-label="Copiar alias" style="--x:132;--y:834;--w:648;--h:152"></button>
+      <p class="aviso" role="status"></p>
+    </div>
+  </dialog>
+
+  <p class="aviso aviso--pagina" id="aviso" role="status"></p>
+
+  <script src="assets/hilo.js"></script>
+  <script src="script.js"></script>
+  <script src="assets/invitation-personalization.js"></script>
+</body>
+</html>
